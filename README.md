@@ -6,7 +6,7 @@ A **stdio-based MCP server** that exposes Spark History Server data through **4 
 
 Provides **4 MCP tools** that query your Spark History Server:
 1. **get_applications** - List Spark applications with optional filtering
-2. **get_application_info** - Get detailed application information  
+2. **get_application_info** - Get detailed application information
 3. **get_application_jobs** - Get jobs for a specific application
 4. **get_application_stages** - Get stages for a specific application
 
@@ -111,7 +111,7 @@ Configure your MCP client to use this server. This setup is essential for proper
 }
 ```
 
-**⚠️ Important**: 
+**⚠️ Important**:
 - Update the paths to match your actual installation directory
 - The server uses stdio protocol, not HTTP endpoints
 - Requires MCP SDK (mcp>=1.13.0) to be installed
@@ -124,7 +124,7 @@ Configure your MCP client to use this server. This setup is essential for proper
    ```bash
    python3 test-files/sample_spark_app.py
    ```
-   
+
    **Note**: The sample app is configured to write event logs to `/tmp/spark-events/` which matches the History Server configuration.
 
 2. **Start History Server:**
@@ -223,7 +223,7 @@ echo '{"jsonrpc": "2.0", "id": 2, "method": "tools/list"}' | \
 spark-mcp-server/
 ├── src/
 │   ├── main.py              # MCP server entry point (stdio-based)
-│   ├── history_client.py    # Spark History Server HTTP client  
+│   ├── history_client.py    # Spark History Server HTTP client
 │   └── mcp_server.py       # Original implementation (unused)
 ├── config.json             # Server configuration
 ├── start_history_server.sh # History Server startup script
@@ -254,7 +254,7 @@ spark-mcp-server/
   "spark_history_server": {
     "url": "https://spark-history.company.com:18080",
     "auth": {
-      "type": "basic", 
+      "type": "basic",
       "username": "spark_user",
       "password": "${SPARK_PASSWORD}"
     }
@@ -282,26 +282,6 @@ spark-mcp-server/
 - **Basic Authentication**: Implemented but needs additional testing
 - **Single History Server**: No support for multiple History Server instances
 - **Requires Setup**: Client must have correct paths configured
-
-## 🔄 Development
-
-### Adding New Tools
-
-1. **Add tool definition** in `src/main.py` `@app.list_tools()`
-2. **Add tool handler** in `src/main.py` `@app.call_tool()`
-3. **Add History Server method** in `src/history_client.py`
-4. **Test the new tool**
-
-### Running Tests
-
-```bash
-# Basic testing
-python3 test-files/test_basic.py
-
-# Individual tests
-python3 test-files/test_basic.py
-python3 test-files/test_detailed.py
-```
 
 ## 📜 License
 
